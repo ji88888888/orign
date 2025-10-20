@@ -1,27 +1,28 @@
+import Layout from '@/views/layout.vue'
+import Login from '@/views/login.vue'
+import MyOrder from '@/views/myOrder.vue'
+import Pay from '@/views/pay.vue'
+import Prodetail from '@/views/prodetail.vue'
+import Search from '@/views/search.vue'
+import SearchList from '@/views/searchList.vue'
 import Vue from 'vue'
 import VueRouter from 'vue-router'
-import HomeView from '../views/HomeView.vue'
 
 Vue.use(VueRouter)
 
-const routes = [
-  {
-    path: '/',
-    name: 'home',
-    component: HomeView
-  },
-  {
-    path: '/about',
-    name: 'about',
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
-  }
-]
+// const routes = [
+// ]
 
 const router = new VueRouter({
-  routes
+  routes: [
+    { path: '/', component: Layout },
+    { path: '/login', component: Login },
+    { path: '/search', component: Search },
+    { path: '/searchList', component: SearchList },
+    { path: '/proDetail', component: Prodetail },
+    { path: '/pay', component: Pay },
+    { path: '/myOrder', component: MyOrder }
+  ]
 })
 
 export default router
