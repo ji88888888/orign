@@ -4,10 +4,13 @@ import router from './router'
 import '@/utils/vant-ui'
 import '@/styles/common.less'
 import { Toast } from 'vant'
+import store from './store'
+
 Vue.use(Toast)
 Vue.config.productionTip = false
 
 new Vue({
   router,
+  store,
   render: h => h(App)
 }).$mount('#app')

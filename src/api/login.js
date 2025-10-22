@@ -21,8 +21,8 @@ export const codeLoginAPI = (mobile, smsCode) => {
   return request.post('/passport/login', {
     form: {
       isParty: false,
-      mobile,
       partyData: {},
+      mobile,
       smsCode
     }
   })

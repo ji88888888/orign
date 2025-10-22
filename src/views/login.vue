@@ -17,7 +17,7 @@
         </div>
         <div class="form-item">
           <input v-model="msgCode" class="inp" placeholder="请输入短信验证码" type="text">
-          <button @click="getCode">{{second ===totalSecond?'获取验证码':second+'秒后重新发送'}}</button>
+          <button @click="getCode">{{ second === totalSecond ? '获取验证码': second + '秒后重新发送' }}</button>
         </div>
       </div>
 
@@ -50,12 +50,15 @@ export default {
     clearInterval(this.timer)
   },
   methods: {
+    // 获取图片验证码
     async getPicCode () {
       const { data } = await getPicCodeAPI()
+      // console.log(data)
+
       this.picUrl = data.base64
       this.picKey = data.key
     },
-    // 获取验证码
+    // 获取手机验证码
     async getCode () {
       // 倒计时前校验
       if (!this.validFn()) {
@@ -87,16 +90,20 @@ export default {
       }
       return true
     },
+    // 登录
     async login () {
       if (!this.validFn()) {
         return
       }
-      if (!/^[0-9]{6}$/.test(this.msgCode)) {
+      if (!/^\d{6}$/.test(this.msgCode)) {
         this.$toast('请输入正确的短信验证码')
         return
       }
-      await codeLoginAPI(this.mobile, this.msgCode)
-      this.$router.push('/')
+      const res = await codeLoginAPI(this.mobile, this.msgCode)
+      this.$store.commit('user/setUserInfo', res.data)
+      console.log(res)
+
+      // this.$router.push('/')
       this.$toast('登录成功')
     }
   }
