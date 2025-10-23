@@ -1,6 +1,8 @@
 import Vue from 'vue'
-import { Rate, Icon, Tabbar, TabbarItem, NavBar, Swipe, Search, GridItem, Grid, SwipeItem, Lazyload } from 'vant'
+import { Rate, Icon, Tabbar, TabbarItem, NavBar, Swipe, Search, GridItem, Grid, SwipeItem, Lazyload, ActionSheet, Dialog } from 'vant'
 
+Vue.use(Dialog)
+Vue.use(ActionSheet)
 Vue.use(Lazyload)
 Vue.use(Swipe)
 Vue.use(Search)
