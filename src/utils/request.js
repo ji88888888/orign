@@ -11,6 +11,14 @@ const request = axios.create({
 // 添加请求拦截器
 request.interceptors.request.use(function (config) {
   // 在发送请求之前做些什么
+  Toast.loading({
+    duration: 0, // 持续展示 toast
+    forbidClick: true, // 禁用背景点击
+    loadingType: 'spinner',
+    message: '加载中...'
+
+  })
+
   config.headers.platform = 'H5' // 根据实际客户端类型填写（如 H5、APP 等）
   return config
 }, function (error) {
@@ -25,6 +33,8 @@ request.interceptors.response.use(function (response) {
   if (res.status !== 200) {
     Toast(res.message)
     return Promise.reject(res.message)
+  } else {
+    Toast.clear()
   }
   return response.data
 }, function (error) {

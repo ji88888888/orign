@@ -103,7 +103,7 @@ export default {
       this.$store.commit('user/setUserInfo', res.data)
       console.log(res)
 
-      // this.$router.push('/')
+      this.$router.push('/')
       this.$toast('登录成功')
     }
   }
