@@ -34,7 +34,7 @@ const router = new VueRouter({
     { path: '/login', component: Login },
     { path: '/search', component: Search },
     { path: '/searchList', component: SearchList },
-    { path: '/proDetail', component: Prodetail },
+    { path: '/proDetail/:id?', component: Prodetail },
     { path: '/pay', component: Pay },
     { path: '/myOrder', component: MyOrder }
   ]

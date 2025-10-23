@@ -37,6 +37,7 @@ export default {
   },
   async created () {
     const { data: { list } } = await getProListAPI({
+      categoryId: this.$route.query.categoryId,
       goodsName: this.querySearch,
       page: this.page
     })
