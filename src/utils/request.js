@@ -23,7 +23,6 @@ request.interceptors.request.use(function (config) {
   if (token) {
     config.headers['Access-Token'] = token
     config.headers.platform = 'H5'
-    //  根据实际客户端类型填写（如 H5、APP 等）
   }
 
   return config
