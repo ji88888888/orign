@@ -1,8 +1,15 @@
 import request from '@/utils/request'
 
 // 获取收货地址列表
+// export const getAddressList = () => {
+//   return request('/address/list')
+// }
 export const getAddressList = () => {
-  return request('/address/list')
+  return request.get('/address/list')
+}
+// 添加收货地址
+export const addAddress = (obj) => {
+  return request.post('/address/add', obj)
 }
 
 // 订单结算
@@ -26,5 +33,15 @@ export const submitOrder = (mode, params) => {
     payType: 10, // 余额支付
     isUsePoints: 0, // 是否使用积分
     ...params
+  })
+}
+
+// 订单列表
+export const getMyOrderList = (dataType, page) => {
+  return request.get('/order/list', {
+    params: {
+      dataType,
+      page
+    }
   })
 }

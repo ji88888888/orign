@@ -99,7 +99,7 @@ export default {
   name: 'PayIndex',
   data () {
     return {
-      addressList: [],
+      addressList: [], // 地址列表
       order: {},
       personal: {},
       remark: ''
@@ -107,6 +107,7 @@ export default {
   },
   computed: {
     selectAddress () {
+      // 这里地址管理不是主线业务，直接获取默认第一条地址
       return this.addressList[0]
     },
     longAddress () {
@@ -146,7 +147,7 @@ export default {
         const { data: { order, personal } } = await checkOrder(this.mode, { cartIds: this.cartIds })
         this.order = order
         this.personal = personal
-        console.log(order)
+        // console.log(order)
       }
       if (this.mode === 'buyNow') {
         const { data: { order, personal } } = await checkOrder(this.mode, {

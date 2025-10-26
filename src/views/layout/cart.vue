@@ -115,7 +115,7 @@ export default {
           path: '/pay',
           query: {
             mode: 'cart',
-            cartIds: this.selCartList.map(item => item.id).join(',')
+            cartIds: this.cartList.map(item => item.id).join(',')
           }
         })
       }
